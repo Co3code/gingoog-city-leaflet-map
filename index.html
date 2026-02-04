@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gingoog City Map</title>
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+  />
+
+  <style>
+    #map {
+      height: 500px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📍 Gingoog City, Mindanao</h2>
+  <div id="map"></div>
+
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Set map view to Gingoog City
+    const map = L.map('map').setView([8.8272, 125.1008], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+   
+    L.marker([8.8272, 125.1008]).addTo(map)
+      .bindPopup('<b>Gingoog City</b><br>Mindanao, Philippines')
+      .openPopup();
+  </script>
+
+</body>
+</html>
